@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Bahasa Indonesia Itu Menyenangkan!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js untuk efek suara interaktif (tanpa URL eksternal) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        merah: '#E11D48',
+                        emas: '#F59E0B',
+                        biru: '#0284C7',
+                        hijau: '#059669',
+                        ungu: '#7C3AED'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full px-4">
+        <div class="bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+            <div>
+                <h4 id="toast-title" class="font-bold text-sm">Berhasil!</h4>
+                <p id="toast-message" class="text-xs text-slate-300">Pesan notifikasi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Atas -->
+    <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        BI
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight text-slate-900">Ruang<span class="text-rose-600">Bahasa</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-full">
+                    <a href="#membaca" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Membaca</a>
+                    <a href="#menulis" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Menulis</a>
+                    <a href="#mendengar" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Mendengar</a>
+                    <a href="#berbicara" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Berbicara</a>
+                </div>
+
+                <!-- Tombol Bagikan Tautan -->
+                <button onclick="salinTautan()" class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition-all">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">Bagikan Web</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-rose-50 via-amber-50/40 to-slate-50 pt-12 pb-16 sm:pt-20 sm:pb-24">
+        <!-- Dekorasi Latar -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-gradient-to-r from-rose-300/20 via-amber-300/20 to-sky-300/20 blur-3xl -z-10 rounded-full"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold shadow-sm mb-6 animate-bounce">
+                <span>🇮🇩</span> Portal Pembelajaran Interaktif Nusantara
+            </div>
+            
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-slate-900 tracking-tight leading-tight mb-6">
+                Belajar Bahasa Indonesia <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-amber-500 to-rose-600">Itu Menyenangkan!</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                Kuasai keindahan dan kekayaan Bahasa Indonesia melalui pendekatan modern yang interaktif. Jelajahi empat pilar keterampilan berbahasa: <strong>Membaca, Menulis, Mendengar, dan Berbicara</strong> dalam satu tempat!
+            </p>
+
+            <!-- Ringkasan 4 Keterampilan (Quick Jump Cards) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mt-10">
+                <a href="#membaca" class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900">1. Membaca</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pahami teks & sastra</p>
+                </a>
+
+                <a href="#menulis" class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900">2. Menulis</h3>
+                    <p class="text-xs text-slate-500 mt-1">Rangkai kata & PUEBI</p>
+                </a>
+
+                <a href="#mendengar" class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900">3. Mendengar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Simak audio & intonasi</p>
+                </a>
+
+                <a href="#berbicara" class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900">4. Berbicara</h3>
+                    <p class="text-xs text-slate-500 mt-1">Latih pelafalan & dialog</p>
+                </a>
+            </div>
+
+            <!-- Banner Visual Utama Nusantara -->
+            <div class="max-w-4xl mx-auto mt-10 relative rounded-3xl overflow-hidden shadow-lg border border-white/60 group">
+                <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1200&q=80" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/1200x400/E11D48/FFFFFF?text=Jelajahi+Keindahan+Bahasa+dan+Budaya+Indonesia';"
+                     alt="Keindahan Budaya dan Alam Nusantara" 
+                     class="w-full h-56 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex items-end p-6 text-left">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider">Bahasa Pemersatu Bangsa</span>
+                        <p class="text-white font-display font-bold text-lg sm:text-xl mt-2">Menyatukan lebih dari 17.000 pulau dan 700 bahasa daerah dalam satu harmoni.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama: 4 Keterampilan Berbahasa -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-16 pb-24">
+
+        <!-- ========================================================= -->
+        <!-- 1. KETERAMPILAN MEMBACA                                   -->
+        <!-- ========================================================= -->
+        <section id="membaca" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Keterampilan Pertama</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Membaca (Literasi & Pemahaman)</h2>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold self-start sm:self-center">
+                    <i class="fa-solid fa-lightbulb"></i> Teknik Skimming & Scanning
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <!-- Materi Bacaan -->
+                <div class="space-y-4">
+                    <h3 class="font-display font-bold text-lg text-slate-800">Mengapa Membaca Itu Seru?</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Membaca bukan sekadar mengeja huruf, melainkan jendela untuk menjelajahi budaya, sejarah, dan pemikiran. Dalam Bahasa Indonesia, memahami <strong>ide pokok paragraf</strong> dan <strong>makna tersirat</strong> adalah kunci utama.
+                    </p>
+                    
+                    <div class="bg-sky-50/70 border border-sky-100 rounded-2xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x320/0284C7/FFFFFF?text=Budaya+Kopi+Nusantara';"
+                             alt="Secangkir Kopi Tradisional Nusantara" 
+                             class="w-full h-40 object-cover">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-sky-800 uppercase">Bacaan Singkat: Budaya Kopi Nusantara</span>
+                                <span class="text-xs text-sky-600"><i class="fa-regular fa-clock"></i> 1 Menit</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic">
+                                "Indonesia merupakan salah satu penghasil kopi terbaik di dunia. Dari Aceh Gayo hingga Wamena di Papua, setiap daerah memiliki cita rasa unik yang dipengaruhi oleh kondisi tanah vulkanik dan iklim tropis. Bagi masyarakat Indonesia, minum kopi bukan sekadar melepas dahaga, melainkan sarana mempererat tali persaudaraan."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kuis Interaktif Membaca -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                    <h4 class="font-display font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-puzzle-piece text-sky-600"></i> Uji Pemahaman Bacaan
+                    </h4>
+                    <p class="text-sm text-slate-700 mb-4">Berdasarkan paragraf di samping, apa fungsi sosial dari tradisi minum kopi bagi masyarakat Indonesia?</p>
+                    
+                    <div class="space-y-2.5" id="kuis-membaca">
+                        <button onclick="cekJawabanMembaca(this, false)" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-sm font-medium text-slate-700 transition-all flex items-center justify-between">
+                            <span>A. Meningkatkan ekspor hasil pertanian</span>
+                            <i class="fa-regular fa-circle text-slate-300"></i>
+                        </button>
+                        <button onclick="cekJawabanMembaca(this, true)" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-sm font-medium text-slate-700 transition-all flex items-center justify-between">
+                            <span>B. Mempererat tali persaudaraan</span>
+                            <i class="fa-regular fa-circle text-slate-300"></i>
+                        </button>
+                        <button onclick="cekJawabanMembaca(this, false)" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 text-sm font-medium text-slate-700 transition-all flex items-center justify-between">
+                            <span>C. Mengubah iklim tropis di pegunungan</span>
+                            <i class="fa-regular fa-circle text-slate-300"></i>
+                        </button>
+                    </div>
+                    <p id="feedback-membaca" class="mt-3 text-xs font-semibold hidden"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. KETERAMPILAN MENULIS                                   -->
+        <!-- ========================================================= -->
+        <section id="menulis" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Keterampilan Kedua</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Menulis (Ekspresi & Ejaan Baku)</h2>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold self-start sm:self-center">
+                    <i class="fa-solid fa-spell-check"></i> Panduan EYD V / KBBI
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tips Kata Baku vs Tidak Baku -->
+                <div class="space-y-4">
+                    <div class="relative rounded-2xl overflow-hidden h-36 border border-emerald-100">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x300/059669/FFFFFF?text=Seni+Merangkai+Kata';"
+                             alt="Menulis di Buku Catatan" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-emerald-950/40 flex items-center px-5">
+                            <p class="text-white font-display font-bold text-base">Merangkai kata indah dengan ejaan yang tepat.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display font-bold text-lg text-slate-800">Kenali Kata Baku Agar Tulisanmu Berkelas!</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Menulis adalah seni menuangkan gagasan ke dalam bentuk tulisan yang runtut. Penggunaan kata baku sesuai KBBI membuat tulisanmu lebih kredibel dan mudah dipahami siapa saja.
+                    </p>
+
+                    <div class="overflow-hidden rounded-2xl border border-slate-200">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-emerald-50 text-emerald-900 font-display font-bold">
+                                <tr>
+                                    <th class="px-4 py-3">Kata Tidak Baku ❌</th>
+                                    <th class="px-4 py-3">Kata Baku (KBBI) ✅</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr>
+                                    <td class="px-4 py-2.5 text-rose-600 line-through">Aktifitas</td>
+                                    <td class="px-4 py-2.5 font-semibold text-emerald-700">Aktivitas</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 text-rose-600 line-through">Nafas</td>
+                                    <td class="px-4 py-2.5 font-semibold text-emerald-700">Napas</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 text-rose-600 line-through">Praktek</td>
+                                    <td class="px-4 py-2.5 font-semibold text-emerald-700">Praktik</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-2.5 text-rose-600 line-through">Resiko</td>
+                                    <td class="px-4 py-2.5 font-semibold text-emerald-700">Risiko</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Studio Menulis Mini -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-display font-bold text-base text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-feather text-emerald-600"></i> Papan Tulis Kreatif
+                        </h4>
+                        <p class="text-xs text-slate-500 mb-3">Tulis satu paragraf singkat tentang makanan favoritmu di Indonesia (minimal 10 kata):</p>
+                        
+                        <textarea id="input-menulis" rows="4" oninput="hitungKata()" placeholder="Contoh: Rendang adalah makanan tradisional dari Sumatera Barat yang sangat lezat..." class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white"></textarea>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-500">Jumlah kata: <strong id="jumlah-kata" class="text-slate-800">0</strong></span>
+                        <button onclick="simpanTulisan()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-all shadow-sm">
+                            Periksa & Simpan Tulisan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. KETERAMPILAN MENDENGAR (MENYIMAK)                      -->
+        <!-- ========================================================= -->
+        <section id="mendengar" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Keterampilan Ketiga</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Mendengar (Menyimak & Intonasi)</h2>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold self-start sm:self-center">
+                    <i class="fa-solid fa-volume-high"></i> Pemutar Suara Interaktif
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <div class="relative rounded-2xl overflow-hidden h-40 border border-amber-100">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x320/F59E0B/FFFFFF?text=Simak+Intonasi+Bahasa';"
+                             alt="Headphone untuk Menyimak Audio" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-amber-950/70 to-transparent flex items-center p-5">
+                            <span class="text-white font-display font-bold text-sm max-w-[200px]">Latih kepekaan telinga terhadap irama & peribahasa.</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display font-bold text-lg text-slate-800">Dengarkan dengan Seksama!</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Keterampilan mendengar (menyimak) melatih kepekaan telinga terhadap pelafalan huruf vokal, konsonan, serta jeda kalimat dalam Bahasa Indonesia. Tekan tombol putar di bawah untuk mendengarkan peribahasa Indonesia!
+                    </p>
+
+                    <!-- Pemutar Audio (Menggunakan Web Speech API bawaan browser) -->
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-5 text-white shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-lg">Audio Tantangan #1</span>
+                            <i class="fa-solid fa-wave-square animate-pulse"></i>
+                        </div>
+                        <p class="text-sm text-amber-50 mb-4">Dengarkan kalimat peribahasa yang diucapkan oleh sistem, lalu tebak maknanya di sebelah kanan.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="putarSuaraMenyimak(1.0)" class="flex-1 bg-white text-amber-700 hover:bg-amber-50 active:scale-95 font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-sm">
+                                <i class="fa-solid fa-play"></i> Putar Normal
+                            </button>
+                            <button onclick="putarSuaraMenyimak(0.7)" class="bg-amber-700/40 hover:bg-amber-700/60 text-white font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-solid fa-turtle"></i> Lambat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tebak Isi Audio -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                    <h4 class="font-display font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-ear-listen text-amber-600"></i> Apa yang Baru Saja Kamu Dengar?
+                    </h4>
+                    <p class="text-xs text-slate-500 mb-4">Pilih kalimat yang sesuai dengan audio yang diputar:</p>
+                    
+                    <div class="space-y-2.5" id="kuis-mendengar">
+                        <button onclick="cekJawabanMendengar(this, false)" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-sm font-medium text-slate-700 transition-all">
+                            1. "Air beriak tanda tak dalam."
+                        </button>
+                        <button onclick="cekJawabanMendengar(this, true)" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-sm font-medium text-slate-700 transition-all">
+                            2. "Berakit-rakit ke hulu, berenang-renang ke tepian."
+                        </button>
+                        <button onclick="cekJawabanMendengar(this, false)" class="w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 text-sm font-medium text-slate-700 transition-all">
+                            3. "Bagai pungguk merindukan bulan."
+                        </button>
+                    </div>
+                    <p id="feedback-mendengar" class="mt-3 text-xs font-semibold hidden"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. KETERAMPILAN BERBICARA                                 -->
+        <!-- ========================================================= -->
+        <section id="berbicara" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Keterampilan Keempat</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Berbicara (Pelafalan & Percakapan)</h2>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold self-start sm:self-center">
+                    <i class="fa-solid fa-comments"></i> Simulasi Dialog Sehari-hari
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <!-- Panduan Pelafalan & Dialog -->
+                <div class="space-y-4">
+                    <div class="relative rounded-2xl overflow-hidden h-40 border border-purple-100">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x320/7C3AED/FFFFFF?text=Percakapan+Ramah+Indonesia';"
+                             alt="Berbincang Ramah Bersama Teman" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-950/75 via-transparent to-transparent flex items-end p-4">
+                            <span class="text-white text-xs font-semibold"><i class="fa-solid fa-face-smile-beam text-amber-300 mr-1"></i> Keramahan dalam bertutur kata adalah ciri khas Indonesia.</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display font-bold text-lg text-slate-800">Berani Berbicara dengan Percaya Diri!</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Bahasa Indonesia memiliki sistem pelafalan yang konsisten—apa yang tertulis, itulah yang diucapkan. Cobalah ucapkan kalimat sapaan ramah khas Indonesia berikut dengan lantang dan jelas:
+                    </p>
+
+                    <div class="bg-purple-50 border border-purple-100 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-purple-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">Target Ucap</span>
+                            <p id="target-kalimat-bicara" class="font-display font-bold text-base sm:text-lg text-purple-950">
+                                "Selamat pagi! Apa kabar hari ini? Senang sekali bisa belajar Bahasa Indonesia bersama."
+                            </p>
+                        </div>
+                        <button onclick="dengarContohBicara()" class="text-xs font-semibold text-purple-700 hover:text-purple-900 flex items-center gap-1.5 pt-1">
+                            <i class="fa-solid fa-volume-high"></i> Dengarkan contoh pengucapan yang tepat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Latihan Pengenalan Suara (Speech Recognition / Simulasi) -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 text-center">
+                    <h4 class="font-display font-bold text-base text-slate-900 mb-2">Studio Latihan Bicara</h4>
+                    <p class="text-xs text-slate-500 mb-5">Tekan tombol mikrofon di bawah dan ucapkan kalimat target di samping!</p>
+                    
+                    <button id="btn-rekam" onclick="mulaiBicara()" class="w-20 h-20 rounded-full bg-gradient-to-tr from-purple-600 to-rose-500 text-white text-2xl shadow-lg hover:scale-105 active:scale-95 transition-all mx-auto flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    
+                    <p id="status-bicara" class="text-xs font-semibold text-slate-600 mb-3">Siap mendengarkan suaramu...</p>
+                    
+                    <div class="bg-white rounded-xl p-3 border border-slate-200 min-h-[60px] flex items-center justify-center">
+                        <p id="hasil-transkrip" class="text-sm text-slate-400 italic">"Hasil ucapanmu akan muncul di sini..."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-rose-600 flex items-center justify-center text-white font-display font-bold text-sm">
+                    BI
+                </div>
+                <span class="font-display font-bold text-white">Belajar Bahasa Indonesia Itu Menyenangkan</span>
+            </div>
+            <p class="text-xs text-center sm:text-right">
+                Utamakan Bahasa Indonesia, Lestarikan Bahasa Daerah, Kuasai Bahasa Asing. 🇮🇩
+            </p>
+        </div>
+    </footer>
+
+    <!-- Logika JavaScript Interaktif -->
+    <script>
+        // Inisialisasi Sintesis Suara (Tone.js) untuk efek klik menyenangkan
+        function mainkanEfekSuara(tipe) {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    const synth = new Tone.Synth().toDestination();
+                    if (tipe === 'benar') {
+                        synth.triggerAttackRelease("C5", "16n");
+                        setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 100);
+                        setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 200);
+                    } else if (tipe === 'salah') {
+                        synth.triggerAttackRelease("A3", "8n");
+                    } else {
+                        synth.triggerAttackRelease("F4", "32n");
+                    }
+                }
+            } catch (e) {
+                console.log("Audio feedback dilewati:", e);
+            }
+        }
+
+        // Sistem Notifikasi Toast
+        let toastTimeout;
+        function tampilkanToast(judul, pesan, sukses = true) {
+            const toastBox = document.getElementById('toast-box');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = judul;
+            toastMsg.textContent = pesan;
+            
+            if (sukses) {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-xl";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-info text-amber-400 text-xl";
+            }
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Fitur Salin Tautan Web (Menggunakan execCommand agar aman di iFrame)
+        function salinTautan() {
+            mainkanEfekSuara('klik');
+            const dummyInput = document.createElement('input');
+            dummyInput.value = window.location.href;
+            document.body.appendChild(dummyInput);
+            dummyInput.select();
+            try {
+                document.execCommand('copy');
+                tampilkanToast("Tautan Disalin!", "Silakan bagikan halaman belajar ini kepada teman-temanmu.");
+            } catch (err) {
+                tampilkanToast("Siap Dibagikan!", "Salin alamat URL di bilah perambanmu untuk membagikan.", false);
+            }
+            document.body.removeChild(dummyInput);
+        }
+
+        // 1. Logika Kuis Membaca
+        function cekJawabanMembaca(btn, isBenar) {
+            const feedback = document.getElementById('feedback-membaca');
+            const semuaTombol = document.querySelectorAll('#kuis-membaca button');
+            
+            semuaTombol.forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            });
+
+            feedback.classList.remove('hidden');
+            if (isBenar) {
+                mainkanEfekSuara('benar');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.textContent = "🎉 Tepat sekali! Kamu berhasil menemukan informasi tersurat dalam bacaan.";
+                feedback.className = "mt-3 text-xs font-semibold text-emerald-600";
+            } else {
+                mainkanEfekSuara('salah');
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                feedback.textContent = "💡 Kurang tepat, coba baca kembali kalimat terakhir pada paragraf di samping ya!";
+                feedback.className = "mt-3 text-xs font-semibold text-rose-600";
+            }
+        }
+
+        // 2. Logika Papan Tulis Menulis
+        function hitungKata() {
+            const teks = document.getElementById('input-menulis').value.trim();
+            const jumlah = teks ? teks.split(/\s+/).length : 0;
+            document.getElementById('jumlah-kata').textContent = jumlah;
+        }
+
+        function simpanTulisan() {
+            const teks = document.getElementById('input-menulis').value.trim();
+            const jumlah = teks ? teks.split(/\s+/).length : 0;
+
+            if (jumlah === 0) {
+                mainkanEfekSuara('salah');
+                tampilkanToast("Papan Masih Kosong", "Tuliskan beberapa kalimat terlebih dahulu sebelum menyimpan.", false);
+                return;
+            }
+
+            if (jumlah < 5) {
+                mainkanEfekSuara('salah');
+                tampilkanToast("Terlalu Singkat", "Coba kembangkan lagi tulisanmu minimal 5 kata agar lebih ekspresif!", false);
+                return;
+            }
+
+            // Cek huruf kapital di awal kalimat
+            const hurufPertama = teks.charAt(0);
+            if (hurufPertama !== hurufPertama.toUpperCase()) {
+                mainkanEfekSuara('salah');
+                tampilkanToast("Tips Ejaan (PUEBI)", "Jangan lupa gunakan huruf kapital pada awal kalimat ya!", false);
+                return;
+            }
+
+            mainkanEfekSuara('benar');
+            tampilkanToast("Tulisan Luar Biasa!", `Kamu telah menulis ${jumlah} kata dengan struktur awal yang baik.`);
+        }
+
+        // 3. Logika Mendengar (Text-to-Speech Bahasa Indonesia)
+        function putarSuaraMenyimak(kecepatan) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const ucapan = new SpeechSynthesisUtterance("Berakit-rakit ke hulu, berenang-renang ke tepian.");
+                ucapan.lang = 'id-ID';
+                ucapan.rate = kecepatan;
+                window.speechSynthesis.speak(ucapan);
+                tampilkanToast("Memutar Audio...", "Dengarkan dengan saksama kalimat peribahasa yang diucapkan.");
+            } else {
+                tampilkanToast("Peramban Tidak Mendukung", "Fitur suara tidak tersedia di perangkat ini, coba pilih jawaban ke-2.", false);
+            }
+        }
+
+        function cekJawabanMendengar(btn, isBenar) {
+            const feedback = document.getElementById('feedback-mendengar');
+            const semuaTombol = document.querySelectorAll('#kuis-mendengar button');
+            
+            semuaTombol.forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            });
+
+            feedback.classList.remove('hidden');
+            if (isBenar) {
+                mainkanEfekSuara('benar');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.textContent = "🎧 Pendengaran tajam! Artinya: Bersusah-susah dahulu, bersenang-senang kemudian.";
+                feedback.className = "mt-3 text-xs font-semibold text-emerald-600";
+            } else {
+                mainkanEfekSuara('salah');
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                feedback.textContent = "🔄 Belum tepat. Tekan tombol 'Putar Normal' sekali lagi untuk menyimak.";
+                feedback.className = "mt-3 text-xs font-semibold text-rose-600";
+            }
+        }
+
+        // 4. Logika Berbicara (Speech Recognition + Fallback Simulasi)
+        function dengarContohBicara() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const teks = document.getElementById('target-kalimat-bicara').textContent;
+                const ucapan = new SpeechSynthesisUtterance(teks);
+                ucapan.lang = 'id-ID';
+                ucapan.rate = 0.95;
+                window.speechSynthesis.speak(ucapan);
+            } else {
+                tampilkanToast("Info Audio", "Ucapkan kalimat dengan intonasi ramah dan jelas.", false);
+            }
+        }
+
+        function mulaiBicara() {
+            const btnRekam = document.getElementById('btn-rekam');
+            const statusBicara = document.getElementById('status-bicara');
+            const hasilTranskrip = document.getElementById('hasil-transkrip');
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (SpeechRecognition) {
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'id-ID';
+                recognition.interimResults = false;
+
+                recognition.onstart = function() {
+                    btnRekam.classList.add('animate-ping');
+                    statusBicara.textContent = "🎙️ Silakan berbicara sekarang...";
+                    statusBicara.className = "text-xs font-bold text-rose-600 mb-3";
+                };
+
+                recognition.onresult = function(event) {
+                    const suaraTeks = event.results[0][0].transcript;
+                    hasilTranskrip.textContent = `"${suaraTeks}"`;
+                    hasilTranskrip.className = "text-sm font-semibold text-purple-900";
+                    mainkanEfekSuara('benar');
+                    tampilkanToast("Hebat Sekali!", "Suaramu berhasil dikenali dengan jelas.");
+                };
+
+                recognition.onerror = function() {
+                    statusBicara.textContent = "Izin mikrofon diperlukan atau gunakan mode latihan mandiri.";
+                    hasilTranskrip.textContent = "\"Selamat pagi! Apa kabar hari ini? Senang sekali bisa belajar Bahasa Indonesia bersama.\"";
+                    hasilTranskrip.className = "text-sm font-medium text-slate-700";
+                };
+
+                recognition.onend = function() {
+                    btnRekam.classList.remove('animate-ping');
+                    statusBicara.textContent = "Selesai merekam. Tekan mikrofon untuk mengulang.";
+                    statusBicara.className = "text-xs font-semibold text-slate-600 mb-3";
+                };
+
+                recognition.start();
+            } else {
+                // Simulasi interaktif jika peramban memblokir Web Speech Recognition
+                btnRekam.classList.add('animate-pulse');
+                statusBicara.textContent = "🎙️ Mengaktifkan simulasi latihan bicara...";
+                setTimeout(() => {
+                    btnRekam.classList.remove('animate-pulse');
+                    statusBicara.textContent = "Latihan selesai!";
+                    hasilTranskrip.textContent = "\"Selamat pagi! Apa kabar hari ini? Senang sekali bisa belajar Bahasa Indonesia bersama.\"";
+                    hasilTranskrip.className = "text-sm font-semibold text-purple-900";
+                    mainkanEfekSuara('benar');
+                    tampilkanToast("Bagus Sekali!", "Terus latih pelafalan vokal A, I, U, E, O dengan lantang!");
+                }, 1800);
+            }
+        }
+    </script>
+</body>
+</html>
